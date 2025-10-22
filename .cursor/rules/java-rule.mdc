@@ -1,0 +1,290 @@
+---
+globs: src/**/*.java
+description: "Core Java conventions for this workspace. Apply when editing Java source files or working on Java code in Maven projects. Prefer these conventions unless a framework-specific rule (e.g., Spring Boot) overrides them."
+alwaysApply: false
+keywords:
+  - java
+  - jdk
+  - jdk 17
+  - jdk 21
+  - jdk 25
+  - lts
+  - maven
+  - junit
+  - mockito
+  - lombok
+  - mapstruct
+  - jspecify
+  - virtual threads
+  - loom
+  - sealed classes
+  - pattern matching
+  - text blocks
+  - records
+---
+
+# Java programming language conventions
+
+## When this rule applies
+
+- You are editing `.java` files under `src/`.
+- You are writing Java 17+ code or configuring the JDK toolchain.
+- You are adding unit tests with JUnit and/or Mockito.
+- You are using Lombok, MapStruct, or JSpecify in plain Java modules.
+- You are implementing non-framework-specific code within a project.
+
+## Precedence and conflicts
+
+- For framework specifics (Spring Boot annotations, configuration, web, JPA), prefer `spring-boot-rule`.
+- For build configuration specifics (`pom.xml`, plugins), prefer `maven-rule`.
+- If rules conflict, this rule governs language-level practices; framework/build rules govern their scopes.
+
+## General
+
+- Use latest stable version of Java (prefer Java 21 LTS or later).
+- Do not enable preview features.
+- Do not use fully qualified names in the code, use import statements instead. When it is not possible, use the fully qualified name only in the declaration, not in the usage.
+- Remove unused imports.
+- Do not use `Records`.
+
+- Use **PascalCase** for:
+  - file names.
+  - interface names.
+  - enums.
+  - class names.
+  - interface names.
+
+- Use **camelCase** for:
+  - Method names.
+  - Variable names.
+  - Parameter names.
+  - Field names.
+
+- Use **UPPER CASE** for:
+  - Constants.
+  - Enums.
+
+- Use lower case for:
+  - package names.
+
+- Use meaningful names that clearly describe the purpose of the element:
+  - For packages, use a reverse domain name followed by the project name (e.g., `com.example.project`).
+  - For modules, use a descriptive name that indicates the module's functionality.
+  - For files, use the same name as the class or interface they contain.
+  - For constants, use names that indicate their purpose or value.qsd
+  - For classes, use noun or noun phrase:
+    - Bad: `class ValidateEmail`
+    - Bad: `class ProcessPayment`
+    - Good: `class EmailValidator`
+    - Good: `class PaymentProcessor`
+  - For functions use a verb or a phrase:
+    - Bad: `jsonParse()`
+    - Bad: `productFetch()`
+    - Good: `parseJson()`
+    - Good: `fetchProduct()`
+  - Foor booleans use adjective or adjective phrase:
+    - Bad: `enable`
+    - Bad: `adminAccess`
+    - Good: `isEnabled`
+    - Good: `hasAdminAccess`
+
+- Do not use:
+  - Underscores in names.
+  - Abbreviations in names.
+  - Single letter names (except for loop variables).
+  - Suffixes: "Interface" for naming an Interface, "Class" or "Impl" or "Implementation" for naming a class.
+
+## Code formatting
+
+- Use UTF-8 encoding.
+- Use "4 spaces" for indentation.
+- Maximum line length: 120 characters.
+
+## Class design
+
+- Use constructor-based dependency injection.
+- Each class must have a single responsibility.
+- Use abstract classes for shared behavior.
+- Limit inheritance to a single level.
+- Favor composition over inheritance.
+- Use `final` for classes that should not be extended.
+- Favor stateless classes, unless it is a stateful class that represents a domain entity or value object.
+- Use one file for one class.
+
+## Lombok
+
+- Use **lombok** for reducing boilerplate code.
+- Use `@RequiredArgsConstructor` for constructor dependency injection and mark the variables as final which are required for the class to work.
+- Use `@NoArgsConstructor`, `@Setter` and `@Getter` for Value Objects and other anemic classes.
+
+- Create `lombok.config` file in the root of the project with the following content:
+
+  ```properties
+  lombok.accessors.chain=true
+  lombok.addLombokGeneratedAnnotation = true
+  ```
+
+## Mapping
+
+- Use **MapStruct** for mapping operations.
+
+## Defensive Decorations
+
+- Use **JSpecify** annotations for type safety.
+
+## Interface design
+
+- Use one file for one interface.
+- Avoid having too many inherited interfaces.
+- Use interfaces to define contracts only if multiple implementations exist.
+
+## Method design
+
+- Keep methods short and focused on a single task.
+- Use `@Override` annotation when overriding methods.
+- Use `@Deprecated` annotation for methods that should no longer be used.
+- Use `@FunctionalInterface` annotation for functional interfaces.
+- Keep method parameters to a minimum, ideally no more than 3.
+- Use `var` for local variables.
+- Use `this` keyword to refer to instance variables when necessary, to avoid ambiguity.
+- Use `Optional` for method return types when a value may be absent, instead of returning `null`.
+- Use `@Nullable` and `@NonNull` annotations to indicate nullability of method parameters.
+- Favor method chaining for fluent APIs, but ensure it remains readable.
+- Use "one-liner" lambda expressions for simple operations, or extract the complex logic to a method and use it as a lambda call.
+- Avoid static methods and variables unless they are utility methods or constants.
+- Favor stateless methods over stateful methods.
+
+## Loops and conditionals
+
+- Limit the use of loops to simple iterations, no more than two levels of depth.
+- Use "null-safe" checks for objects before accessing their properties or methods.
+- When a `if` statement has more than one branch, use a helper function with a meaningful name to encapsulate the logic of decision.
+
+## Code documentation
+
+- Write comments in Javadoc format, sparingly, only for complex code.
+- Use `@param`, `@return`, and `@throws` tags in Javadoc comments to document method parameters, return values, and exceptions.
+- Use `@see` tag to reference related classes or methods.
+- Use `@deprecated` tag to indicate deprecated methods or classes.
+- Keep it concise and relevant, avoid redundant information.
+
+## Testing
+
+- Use JUnit for unit testing.
+- Use descriptive names for test methods that indicate the purpose of the test.
+- Use `@Test` annotation for test methods.
+- Use `@BeforeEach` and `@AfterEach` annotations for setup and teardown methods.
+- Use `@ParameterizedTest` for parameterized tests.
+- Use `@Nested` for grouping related tests.
+- Use `assert` methods from JUnit for assertions.
+- Use `Mockito` for mocking dependencies in tests.
+- One "unit test" per public method, and each test should be independent of others.
+- Write separated tests for both positive and negative scenarios.
+- Do not test private methods directly; test them through public methods.
+
+## Exception handling
+
+- Use exceptions for error handling, not for control flow.
+- Use checked exceptions for recoverable conditions and unchecked exceptions for the rest.
+- Use specific exception types instead of generic ones.
+- Use `try-catch` blocks for exception handling, and avoid catching generic exceptions.
+- Use `finally` block for cleanup code that must always execute.
+- Use `throw` statement to throw exceptions, and provide meaningful messages.
+- Never catch `Throwable` or `Exception` unless absolutely necessary.
+- Use custom exception classes for domain-specific errors.
+- Do not use the word "error" in exception names, unless it is a business error and not a technical error.
+- Do not use default JDK exceptions, rather create business or technical exceptions for the given case.
+
+## Multithreading
+
+- Favor Virtual Threads (Project Loom) for concurrency when available.
+- Use `ExecutorService` for managing threads instead of creating threads manually.
+- Use `synchronized` keyword or `java.util.concurrent` package for thread safety.
+- Use `volatile` keyword for variables that may be accessed by multiple threads.
+- Avoid using `Thread.stop()` or `Thread.suspend()` methods as they are unsafe.
+- Avoid using shared mutable state between threads.
+- Avoid using `ThreadLocal` unless absolutely necessary, as it can lead to memory leaks.
+- Avoid using `Thread` class directly; prefer using `Runnable` or `Callable` interfaces.
+
+## Sealed Classes (Java 17+)
+
+Use sealed classes for controlled inheritance:
+
+```java
+public sealed interface PaymentMethod 
+    permits CreditCard, BankTransfer, DigitalWallet {
+}
+
+public final class CreditCard implements PaymentMethod {
+    private final String number;
+    private final String expiryDate;
+    // ...
+}
+
+public final class BankTransfer implements PaymentMethod {
+    private final String accountNumber;
+    private final String routingNumber;
+    // ...
+}
+
+public non-sealed class DigitalWallet implements PaymentMethod {
+    // Allows further extension
+}
+```
+
+## Pattern Matching (Java 17+)
+
+Use pattern matching for instanceof and switch expressions:
+
+```java
+// Pattern matching with instanceof
+public String processPayment(PaymentMethod payment) {
+    return switch (payment) {
+        case CreditCard(var number, var expiry) -> 
+            "Processing credit card ending in " + number.substring(number.length() - 4);
+        case BankTransfer(var account, var routing) -> 
+            "Processing bank transfer from account " + account;
+        case DigitalWallet wallet -> 
+            "Processing digital wallet: " + wallet.getProviderName();
+    };
+}
+
+// Guard conditions in pattern matching
+public BigDecimal calculateDiscount(Customer customer, BigDecimal amount) {
+    return switch (customer) {
+        case PremiumCustomer(var tier) when tier.equals("GOLD") -> 
+            amount.multiply(new BigDecimal("0.15"));
+        case PremiumCustomer(var tier) when tier.equals("SILVER") -> 
+            amount.multiply(new BigDecimal("0.10"));
+        case RegularCustomer(var yearsActive) when yearsActive >= 5 -> 
+            amount.multiply(new BigDecimal("0.05"));
+        default -> BigDecimal.ZERO;
+    };
+}
+```
+
+## Text Blocks (Java 15+)
+
+Use text blocks for multiline strings:
+
+```java
+// Good: SQL queries
+private static final String FIND_USER_QUERY = """
+    SELECT u.id, u.name, u.email, u.created_at
+    FROM users u
+    WHERE u.active = true
+      AND u.created_at >= ?
+    ORDER BY u.created_at DESC
+    """;
+
+// Good: JSON templates
+private static final String ERROR_RESPONSE_TEMPLATE = """
+    {
+        "error": {
+            "code": "%s",
+            "message": "%s",
+            "timestamp": "%s"
+        }
+    }
+    """;
+```

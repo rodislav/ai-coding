@@ -1,0 +1,51 @@
+# Ignore build directories
+/build/
+/target/
+/app/target/
+/dist/
+/out/
+
+# Ignore dependency directories
+node_modules/
+.pnp/
+.yarn/
+
+# Ignore IDE files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Ignore logs
+*.log
+logs/
+
+# Ignore local stuff
+*-local*
+*.local.env
+*.local.md
+.env.local
+.env.*.local
+
+# OS-specific files
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Language-specific ignores
+__pycache__/
+*.pyc
+*.pyo
+*.class
+*.jar
+
+

@@ -1,0 +1,81 @@
+---
+globs: pom.xml
+description: "Maven conventions for this workspace. Apply when editing `pom.xml` files or configuring Maven builds. Prefer these conventions unless a framework-specific rule (e.g., Spring Boot) overrides them."
+alwaysApply: false
+keywords:
+  - maven
+  - pom.xml
+  - maven-compiler-plugin
+  - maven-surefire-plugin
+  - maven-failsafe-plugin
+  - maven-resources-plugin
+  - jib-maven-plugin
+  - springdoc-openapi-maven-plugin
+  - git-commit-id-maven-plugin
+  - dependencyManagement
+  - properties
+  - profiles
+---
+
+# Maven project management conventions
+
+## When this rule applies
+
+- You are editing a `pom.xml` file.
+- You are adding/updating Maven plugins, dependencies, or properties.
+- You are configuring the JDK toolchain, annotation processors, or resource filtering.
+- You are setting up build/test profiles or CI-related Maven settings.
+
+## Precedence and conflicts
+
+- For framework specifics (Spring Boot parent, starters), also consult `spring-boot-rule` and prefer it for Spring Boot nuances.
+- For Java language specifics (source/target, style), combine with `java-rule`.
+- For database specifics, also consult `postgresql-rule` and Liquibase guidance.
+- If rules conflict, this rule governs Maven build structure; framework/language rules govern their scopes.
+
+## General
+
+- Do not use `mvnw` or `mvnw.cmd` files, instead use `mvn` command.
+- Use `mvn clean package` command to build the project.
+
+## XML structure of the `pom.xml` file
+
+- <https://maven.apache.org/pom.html>
+- Use the following XML structure as example to organize high-level tags inside the `pom.xml` file:
+  1. `parent`
+  2. `groupId`
+  3. `artifactId`
+  4. `version`
+  5. `packaging`
+  6. `properties`
+  7. `dependencies`
+  8. `dependencyManagement`
+  9. `profiles`
+  10. `modules`
+  11. `build`
+  12. `scm`
+  13. `distributionManagement`
+  14. `name`
+  15. `description`
+  16. `url`
+  17. `inceptionYear`
+  18. `licenses`
+  19. `organization`
+  20. `developers`
+  21. `contributors`
+  22. `issueManagement`
+  23. `ciManagement`
+  24. `mailingLists`
+  25. `prerequisites`
+  26. `repositories`
+
+## General principles
+
+- Organize dependencies in the `dependencies` section by grouping them by `scope` and keeping the following order:
+  - `compile` for compile-time dependencies.
+  - `provided` for dependencies that are provided by the runtime environment.
+  - `runtime` for dependencies that are required at runtime but not at compile time.
+  - `test` for test dependencies.
+
+- Use **properties** to define common values that can be used across the project.
+- Use **properties** to define version values of the dependencies.

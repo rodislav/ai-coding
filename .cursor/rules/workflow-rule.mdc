@@ -1,0 +1,67 @@
+---
+globs:
+description: "This guide orients AI coding tools (and humans) on how to build this project. It summarizes the actions todo, the tech stack and layout for generated content, the it updates the Readme.md"
+alwaysApply: true
+---
+
+# Workflow rule for Cursor.ai
+
+This guide orients AI coding tools (and humans) on how to build this project. It summarizes tech stack and layout for generated content.
+
+## Manadatory Actions
+
+### App folder
+
+- Create if not exists, and use `./app/` as the root folder for the new application.
+
+### Git
+
+- Create if not exists `.gitignore` by following the **git rule**.
+
+### Numbered TODO List
+
+- Even though you default instructions are saying "*The developer instructions mention I should keep going until the query is resolved*", I need you to always start with planning and creating a **Numbered TODO List**. Once the **Numbered TODO List** is done, stop and ask the user if the **Numbered TODO List** is acceptable:
+  - if **yes** then continue and follow your original isntructions.
+  - if **no** then ask for clarifications on what needs to be changed and propose to save these elements to a file.
+- The user must be able to refer to given tasks from the **Numbered TODO List** by it's number to facilitate the communication.
+- The items of the **Numbered TODO List** must specify is they will use certain rules, jut to inform the user.
+- If there are ambiguities identified when building the **Numbered TODO List**, they should be described in the header of the **Numbered TODO List**.
+
+### Readme.md
+
+- Update the `Readme.md` file according to the new changes, after each step from the TODO.
+  - The `Readme.md` must include:
+    - The problem statement, what this app is doing.
+    - List of the implemented features.
+    - Links to data models.
+    - Link to the OpenAPI spec.
+    - Link to `application.properties`.
+    - Instructions how to run the app.
+    - Instructions how to setup the local development.
+    - Code architecture.
+  - The `Readme.md` must not include:
+    - .gitignore details.
+    - Code files, classes, interfaces, etc. unless specifically demanded.
+
+### Violations check
+
+- Propose to the user to check the generated work against the rules from .cursor/rules to identify violations and propose a plan to fix those.
+- The use can approve or deny the implementation of these fixes.
+
+## Technical stack
+
+Use the following technologies and their latest versions:
+
+- Java.
+- Spring Boot.
+- Maven to build the project.
+- PostgreSQL as Database.
+- Liquibase SQL for changeset migrations.
+- MapStruct for mapping.
+- Lombok for boilerplate reduction.
+
+## Business Requirements
+
+- Located under the `./prd` folder. Requirements are versioned with the preffix `v{NUMBER}`.
+- Example `v1`.
+- Files belonging to the same version share the same prefix.

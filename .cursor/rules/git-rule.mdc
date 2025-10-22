@@ -1,0 +1,123 @@
+---
+globs:
+description: "Git conventions"
+alwaysApply: false
+---
+
+# Defaults
+
+- If `.git` folder does not exist, run `git init` in the project root.
+- If the `.gitignore` file does not exist at the root of the project create it with this content:
+
+    ```gitignore
+    # Ignore build directories
+    /build/
+    /target/
+    /app/target/
+    /dist/
+    /out/
+    
+    # Ignore dependency directories
+    node_modules/
+    .pnp/
+    .yarn/
+    
+    # Ignore IDE files
+    .idea/
+    .vscode/
+    *.iml
+    *.swp
+    *.swo
+    *~
+    
+    # Ignore logs
+    *.log
+    logs/
+    
+    # Ignore local stuff
+    *-local*
+    *.local.env
+    *.local.md
+    .env.local
+    .env.*.local
+    
+    # Ignore OS-specific files
+    .DS_Store
+    .DS_Store?
+    Thumbs.db
+    ehthumbs.db
+    Desktop.ini
+    
+    # Ignore temporary files
+    *.tmp
+    *.temp
+    .cache/
+    
+    # Language-specific ignores
+    __pycache__/
+    *.pyc
+    *.pyo
+    *.class
+    *.jar
+    
+    ```
+
+## Branching
+
+- Use `main` as the default branch.
+- Use **TBD** (*Trunk-Based Development*) branching strategy.
+- Split changes into small commits.
+- Always rebase before merging.
+- Releases are done from the `main` branch and are generating tags.
+- When a hotfix is required, do the following:
+  - Create a branch from the tag that corresponds to the affected version with the name `hotfix/TAG-reason-for-hotfix`.
+  - Then create a new release from this branch with a corresponding tag.
+
+## Commits
+
+- Use conventional commit format for consistency and automation:
+- Keep subject line under 50 characters
+
+## Format
+
+```text
+<type>(<scope>): <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+## Types
+
+- `feat`: new feature
+- `fix`: bug fix
+- `docs`: documentation changes
+- `style`: formatting, missing semicolons, etc.
+- `refactor`: code change that neither fixes a bug nor adds a feature
+- `perf`: performance improvements
+- `test`: adding or modifying tests
+- `chore`: maintenance tasks, dependency updates
+- `ci`: changes to CI/CD configuration
+- `build`: changes to build system or external dependencies
+
+### Examples
+
+```text
+feat(auth): add OAuth2 integration
+
+fix(api): handle null response in user service
+
+docs: update installation guide
+
+refactor(utils): simplify date formatting logic
+
+chore: update dependencies to latest versions
+```
+
+## Before Committing
+
+- **Check build**: Verify `npm run build`, `mvn compile`, etc. succeeds
+- **Run tests**: Ensure `npm test`, `mvn test`, or equivalent passes
+- **Run linters**: Use `npm run lint`, `ruff`, or project-specific linting
+- **Update README.md**: To reflect the code changes
